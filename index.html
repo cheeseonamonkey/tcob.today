@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCOB.today — Taking Care Of Business (today)</title>
+<meta name="description" content="tcob.today for sale, $395. tcb.today is FREE with it. Taking care of business. (today!)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background:#000; color:#fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.45; overflow-x:hidden; }
+  main { max-width: 44rem; margin: 0; padding: 1rem 1rem 1rem 0.75rem; }
+  /* Hero: click anywhere and it pushes you down to the buying info */
+  .hero { min-height: 92svh; display:flex; flex-direction:column; justify-content:center; cursor:pointer; -webkit-tap-highlight-color: transparent; }
+  .hero:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .hero h1 { font-family:"Anton", "Arial Black", sans-serif; font-weight:400; text-transform:uppercase;
+             letter-spacing:0.005em; line-height:0.98; font-size: clamp(3.7rem, 20.5vw, 10rem); }
+  .hero h1 .w { display:block; animation: slam .5s cubic-bezier(.2,1.4,.4,1) both; }
+  .hero h1 .w:nth-child(2){ animation-delay:.12s } .hero h1 .w:nth-child(3){ animation-delay:.24s }
+  @keyframes slam { from { transform: translateY(-.35em) scale(1.06); opacity:0; } to { transform:none; opacity:1; } }
+  /* The parenthetical: different font entirely, floated right, slightly offset */
+  .today { align-self:flex-end; text-align:right; margin-top:.35em; margin-right:4vw;
+           transform: rotate(-2deg); animation: slam .5s cubic-bezier(.2,1.4,.4,1) .4s both; }
+  .today-inner { font-family:"Instrument Serif", Georgia, serif; font-style:italic; text-transform:none;
+                 font-size: clamp(2.4rem, 12.5vw, 5.6rem); line-height:1;
+                 display:inline-block; animation: wiggle 2.4s ease-in-out 1.2s infinite; transform-origin: left bottom; }
+  @keyframes wiggle { 0%,88%,100% { transform: rotate(0); } 92% { transform: rotate(-2.5deg); } 96% { transform: rotate(1.5deg); } }
+  .ticker { border-top:2px solid #fff; border-bottom:2px solid #fff; overflow:hidden; white-space:nowrap;
+            padding:.45rem 0; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+  .ticker div { display:inline-block; padding-left:100%; animation: tick 16s linear infinite; }
+  @keyframes tick { to { transform: translateX(-100%); } }
+  .below { padding: 2rem 0 3rem; display:flex; flex-direction:column; gap:.8rem; font-size:1.05rem; text-align:left; }
+  .below .price { font-size: 1.6rem; font-weight: 800; }
+  .below ul { list-style:none; }
+  .below li { padding:.25rem 0; }
+  .below li span { float:right; font-weight:700; }
+  .below a { color:#fff; }
+  .below a:hover { background:#fff; color:#000; text-decoration:none; }
+  .dim { opacity:.55; }
+  .pull { font-size: clamp(1.45rem, 6.2vw, 2.1rem); font-weight: 850; line-height:1.25; margin-top:1.75rem; }
+  .pull .tcb { font-size: 1.15em; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  /* --- hacky corner --- */
+  ::selection { background:#fff; color:#000; }
+  .hero h1 { animation: glitch 4.5s linear infinite; }
+  @keyframes glitch {
+    0%, 91%, 98%, 100% { transform:none; text-shadow:none; }
+    92% { transform: translate(3px,-2px) skewX(-4deg); text-shadow: 4px 0 #f00, -4px 0 #0ff; }
+    94% { transform: translate(-3px,1px); text-shadow: -5px 0 #f00, 5px 0 #0ff; }
+    96% { transform: translate(1px,2px) skewX(3deg); text-shadow: 3px 0 #0ff, -3px 0 #f00; }
+  }
+  .ticker:hover div { animation-duration: 4s; }
+  .letter { display:inline-block; touch-action:none; cursor:grab; position:relative; }
+  .letter.space { width:.28em; cursor:default; }
+  .letter.grabbed { cursor:grabbing; z-index:5; text-shadow: 0 0 24px rgba(255,255,255,.35); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } html { scroll-behavior:auto; } }
+  html { scroll-behavior:smooth; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero" id="hero" role="button" tabindex="0" aria-label="Scroll down to buying information" title="↓ buying info">
+    <h1><span class="w">Taking</span><span class="w">care of</span><span class="w">business.</span></h1>
+    <div class="today"><span class="today-inner">(today!)</span></div>
+  </div>
+</main>
+<div class="ticker"><div>Taking care of business &nbsp;•&nbsp; today &nbsp;•&nbsp; taking care of business &nbsp;•&nbsp; today &nbsp;•&nbsp; taking care of business &nbsp;•&nbsp; today &nbsp;•&nbsp;</div></div>
+<main>
+  <div class="below" id="buy">
+    <p class="price">tcob.today — $395.</p>
+    <ul id="prices-list"></ul>
+    <p><a href="https://www.namecheap.com/domains/marketplace/" rel="noopener">Buy it on Namecheap →</a><br>
+       or email <a href="mailto:domain@tcob.today">domain@tcob.today</a></p>
+    <p class="dim">And the letters up top? They're yours. Drag them around. Double-tap puts them back.</p>
+    <p class="pull">Oh — and we'll throw in <span class="tcb">tcb.today</span> for <span style="font-size:1.3em;">free</span>.</p>
+    <p class="dim">The other spelling, as an add-on. Its cousins are out there asking real money:</p>
+    <ul id="tcb-list" class="dim"></ul>
+    <p class="dim">Comparables: Namecheap searches for “TCOB” and “TCB”, checked Dec 12, 2026. Premium asking prices, not sales. tcob.today registered through May 29, 2027 · tcb.today through Dec 12, 2027.</p>
+  </div>
+</main>
+<script>
+  /* Scroll just a tease: only until the bottom of the "$395." line peeks
+     into view, plus half a rem — never enough to expose what's under it. */
+  const go = () => {
+    const price = document.querySelector('#buy .price');
+    const r = price.getBoundingClientRect();
+    const target = window.scrollY + r.bottom - window.innerHeight + 8;
+    window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  };
+  const hero = document.getElementById('hero');
+  /* The scroll happens exactly once: the first touch or hover, ever.
+     After that the hero is just a toy. */
+  let scrolledOnce = false;
+  const firstScroll = () => { if (scrolledOnce) return; scrolledOnce = true; go(); };
+  hero.addEventListener('pointerdown', firstScroll);
+  hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') firstScroll(); });
+  hero.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  hero.addEventListener('dblclick', () => {
+    document.querySelectorAll('.letter').forEach(l => { l.style.transform = ''; });
+  });
+
+  /* Drag the letters around. Obviously. */
+  document.querySelectorAll('.hero h1 .w').forEach(word => {
+    const text = word.textContent;
+    word.textContent = '';
+    [...text].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'letter' + (ch === ' ' ? ' space' : '');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      word.appendChild(s);
+    });
+  });
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  document.querySelectorAll('.letter:not(.space)').forEach(letter => {
+    let sx, sy, ox = 0, oy = 0, startScroll = 0, moved = false;
+    /* Rotation comes from the drag vector itself: direction sets the tilt,
+       distance sets how much. And if the page scrolls mid-drag (the famous
+       first touch), the scroll delta is folded in so the letter stays
+       glued to your finger — the scroll takes the drag with it. */
+    const pose = (e, held) => {
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      const dist = Math.hypot(dx, dy);
+      const rot = clamp(dx * 0.16 + dy * 0.05, -32, 32);
+      const scale = held ? 1 + Math.min(dist / 900, 0.18) : 1;
+      return 'translate(' + (ox + dx) + 'px,' + (oy + dy + (window.scrollY - startScroll)) + 'px)'
+           + ' rotate(' + rot + 'deg) scale(' + scale + ')';
+    };
+    letter.addEventListener('pointerdown', e => {
+      const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(letter.style.transform || '');
+      ox = m ? +m[1] : 0; oy = m ? +m[2] : 0;
+      sx = e.clientX; sy = e.clientY; startScroll = window.scrollY; moved = false;
+      letter.setPointerCapture(e.pointerId);
+      letter.classList.add('grabbed');
+      e.preventDefault();
+    });
+    letter.addEventListener('pointermove', e => {
+      if (!letter.hasPointerCapture(e.pointerId)) return;
+      if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) moved = true;
+      if (moved) letter.style.transform = pose(e, true);
+    });
+    const end = e => {
+      letter.classList.remove('grabbed');
+      if (moved) letter.style.transform = pose(e, false);
+    };
+    letter.addEventListener('pointerup', end);
+    letter.addEventListener('pointercancel', end);
+  });
+
+  const fallback = {"bundle":{"price":395},"comparables":[
+    {"domain":"tcob.org","price":4850},{"domain":"tcob.net","price":1488},
+    {"domain":"tcob.xyz","price":1450},{"domain":"tcob.us","price":1450},
+    {"domain":"tcob.inc","price":498},{"domain":"tcob.co","price":130},
+    {"domain":"tcb.me","price":990}],
+   "tcb_comparables":[
+    {"domain":"tcb.co","price":20991},{"domain":"tcb.tech","price":13000},
+    {"domain":"tcb.app","price":2500}]};
+  function render(data){
+    document.getElementById('prices-list').innerHTML =
+      data.comparables.map(c => '<li>' + c.domain + ' <span>$' + c.price.toLocaleString('en-US') + '</span></li>').join('');
+    document.getElementById('tcb-list').innerHTML =
+      (data.tcb_comparables || []).map(c => '<li>' + c.domain + ' <span>$' + c.price.toLocaleString('en-US') + '</span></li>').join('')
+      + '<li>tcb.today <span>FREE, with tcob.today</span></li>';
+  }
+  fetch('prices.json').then(r => r.ok ? r.json() : Promise.reject()).then(render).catch(() => render(fallback));
+
+  /* Per-network ad measurement: a visit with ?utm_source=bamify (etc.)
+     also fires a GoatCounter event at path tcob-ad/<source>. */
+  (function(){
+    var s = new URLSearchParams(location.search).get('utm_source');
+    if (!s) return;
+    var tries = 0;
+    (function fire(){
+      if (window.goatcounter && goatcounter.count) {
+        goatcounter.count({ path: 'tcob-ad/' + s, event: true, title: 'TCOB ad visit: ' + s });
+      } else if (++tries < 12) setTimeout(fire, 300);
+    })();
+  })();
+</script>
+<script data-goatcounter="https://ffatty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
